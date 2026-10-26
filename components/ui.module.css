@@ -1,0 +1,78 @@
+.container {
+  width: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.pill {
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.pillDark {
+  composes: pill;
+  background: var(--ink);
+  color: var(--white);
+}
+.pillDark:hover {
+  background: #000000;
+}
+
+.pillBlue {
+  composes: pill;
+  background: var(--blue);
+  color: var(--white);
+}
+.pillBlue:hover {
+  background: var(--blue-ink);
+}
+
+.pillOutline {
+  composes: pill;
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+.pillOutline:hover {
+  border-color: var(--ink);
+}
+
+.eyebrow {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+.sectionTitle {
+  font-size: clamp(40px, 5.5vw, 72px);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.lede {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 480px;
+}
+
+.badge {
+  flex: 0 0 auto;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}

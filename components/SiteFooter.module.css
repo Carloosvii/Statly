@@ -1,0 +1,16 @@
+.footer {
+  padding-block: 32px 48px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.legal {
+  max-width: 640px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}

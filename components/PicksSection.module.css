@@ -1,0 +1,209 @@
+.band {
+  background: var(--blue-soft);
+}
+
+.section {
+  padding-block: clamp(80px, 10vw, 120px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
+  gap: 48px;
+  align-items: start;
+}
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 3vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cardTitle {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.counter {
+  font-size: 14px;
+  color: var(--blue-ink);
+  background: var(--blue-soft);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.game {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gameMeta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.option {
+  min-height: 60px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+.option:hover {
+  border-color: var(--blue);
+}
+.option[aria-pressed="true"] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--white);
+}
+.option[aria-pressed="true"] > span:first-child {
+  box-shadow: 0 0 0 2px var(--white);
+}
+
+.option > svg {
+  flex: 0 0 auto;
+}
+
+.optionName {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  hyphens: auto;
+}
+
+@media (max-width: 480px) {
+  .option {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .optionName {
+    flex: none;
+  }
+  .optionName {
+    font-size: 14px;
+  }
+  /* En pantallas chicas el fondo azul ya marca la elección; la palomita le quita espacio al nombre. */
+  .option > svg {
+    display: none;
+  }
+}
+
+.save {
+  height: 52px;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.ok,
+.warn {
+  font-size: 14px;
+  text-align: center;
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+.ok {
+  background: var(--blue-soft);
+  color: var(--blue-ink);
+}
+.warn {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.title {
+  color: var(--blue-deep);
+}
+
+.lede {
+  color: var(--blue-muted);
+}
+
+.board {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  background: var(--white);
+  border-radius: 24px;
+}
+
+.boardRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+}
+
+.me {
+  background: var(--blue-soft);
+  color: var(--blue-deep);
+}
+
+.pos {
+  width: 24px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--faint);
+}
+
+.name {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.accuracy {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.points {
+  width: 48px;
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.boardNote {
+  font-size: 13px;
+  color: var(--blue-muted);
+}

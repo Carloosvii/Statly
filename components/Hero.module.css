@@ -1,0 +1,198 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  padding-top: clamp(24px, 4vw, 48px);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-block: clamp(8px, 3vw, 40px);
+}
+
+.kicker {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.title {
+  font-size: clamp(64px, 9.5vw, 156px);
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+}
+
+.title span {
+  display: block;
+  color: var(--blue);
+}
+
+.bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.lead {
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--muted);
+  max-width: 500px;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.media {
+  position: relative;
+  min-height: clamp(560px, 62vw, 760px);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: #1e6bb8;
+}
+
+.image {
+  object-fit: cover;
+  object-position: center 38%;
+}
+
+.scoreCard,
+.playerCard {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  border-radius: 22px;
+}
+
+.scoreCard {
+  bottom: 112px;
+  max-width: 340px;
+  padding: 16px 18px;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.scoreMeta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.final {
+  background: var(--gray);
+  color: var(--ink);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.scoreRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.teamName {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.score {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.loser .teamName {
+  font-weight: 400;
+  color: var(--muted);
+}
+.loser .score {
+  color: var(--faint);
+}
+
+.playerCard {
+  bottom: 20px;
+  max-width: 420px;
+  margin-left: auto;
+  padding: 14px 18px;
+  background: var(--blue-ink);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.jersey {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: #a9cbf7;
+}
+
+.playerInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.playerName {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.playerMeta {
+  font-size: 13px;
+  color: #c7dbf6;
+}
+
+.playerStat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.statValue {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .copy {
+    gap: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .scoreCard {
+    left: 12px;
+    right: 12px;
+    bottom: 96px;
+  }
+  .playerCard {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+}
