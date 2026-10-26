@@ -2,10 +2,11 @@
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: -0.04em;
-  color: var(--ink);
+  color: var(--logo-color, var(--ink));
   line-height: 1;
+  transition: color 200ms ease;
 }
 
 .dot {
-  color: var(--blue);
+  color: var(--logo-dot, var(--blue));
 }

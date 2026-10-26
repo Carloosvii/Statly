@@ -1,11 +1,24 @@
 .header {
-  position: sticky;
+  --logo-color: var(--white);
+  --logo-dot: #a9cbf7;
+  position: fixed;
   top: 0;
-  z-index: 10;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  color: var(--white);
+  border-bottom: 1px solid transparent;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.header[data-solid="true"] {
+  --logo-color: var(--ink);
+  --logo-dot: var(--blue);
+  color: var(--ink);
   background: rgba(255, 255, 255, 0.86);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom-color: rgba(0, 0, 0, 0.06);
 }
 
 .inner {
@@ -23,11 +36,33 @@
 
 .link {
   font-size: 15px;
-  color: var(--ink);
-  transition: color 160ms ease;
+  opacity: 0.9;
+  transition: opacity 160ms ease;
 }
 .link:hover {
-  color: var(--blue);
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cta {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  background: var(--white);
+  color: var(--ink);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.header[data-solid="true"] .cta {
+  background: var(--ink);
+  color: var(--white);
 }
 
 @media (max-width: 760px) {

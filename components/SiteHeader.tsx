@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { ArrowUpRight } from "./Icons";
 import { Logo } from "./Logo";
 import ui from "./ui.module.css";
@@ -10,8 +13,18 @@ const NAV = [
 ];
 
 export function SiteHeader() {
+  // Transparente sobre la portada; sólido en cuanto el usuario baja.
+  const [solid, setSolid] = useState(false);
+
+  useEffect(() => {
+    const update = () => setSolid(window.scrollY > 24);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
   return (
-    <header className={styles.header}>
+    <header className={styles.header} data-solid={solid}>
       <div className={`${ui.container} ${styles.inner}`}>
         <Logo />
         <nav aria-label="Principal" className={styles.nav}>
@@ -21,7 +34,7 @@ export function SiteHeader() {
             </a>
           ))}
         </nav>
-        <a href="#picks" className={ui.pillDark}>
+        <a href="#picks" className={styles.cta}>
           Haz tus picks
           <ArrowUpRight />
         </a>

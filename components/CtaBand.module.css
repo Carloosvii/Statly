@@ -1,26 +1,44 @@
-.wrap {
-  padding-block: clamp(80px, 10vw, 120px);
-}
-
 .band {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  border-radius: var(--radius-xl);
+  position: relative;
+  min-height: 720px;
+  display: flex;
+  align-items: center;
   overflow: hidden;
-  background: var(--blue);
+  /* Mismo cielo que la portada. */
+  background: linear-gradient(to bottom, #0e4f8b 0%, #1d66a6 30%, #3b86c4 55%, #7db8e2 80%, #a9d1ee 100%);
   color: var(--white);
 }
 
-.copy {
-  padding: clamp(32px, 6vw, 80px);
+/* Recorte sin fondo del jugador, pegado a la derecha: el jersey llega a la orilla de la pantalla. */
+.photo {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  aspect-ratio: 1792 / 2400;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(6, 24, 56, 0.4) 0%, rgba(6, 24, 56, 0.12) 45%, rgba(6, 24, 56, 0) 65%);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  padding-block: 96px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   gap: 24px;
 }
 
 .title {
-  font-size: clamp(48px, 7vw, 108px);
+  font-size: clamp(48px, 7vw, 112px);
   line-height: 0.88;
   letter-spacing: -0.055em;
 }
@@ -31,45 +49,55 @@
 }
 
 .lead {
+  max-width: 440px;
   font-size: 19px;
   line-height: 1.5;
-  color: #eaf2fd;
-  max-width: 440px;
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .cta {
   align-self: flex-start;
   height: 52px;
-  padding: 0 26px;
+  padding: 0 6px 0 22px;
   border-radius: 999px;
   background: var(--white);
-  color: var(--blue-ink);
+  color: var(--ink);
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 16px;
+  gap: 14px;
+  font-size: 15px;
   font-weight: 600;
-  transition: background-color 160ms ease;
+  transition: transform 160ms ease;
 }
 .cta:hover {
-  background: var(--blue-soft);
+  transform: translateY(-1px);
 }
 
-.media {
-  position: relative;
-  min-height: 520px;
+.ctaIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: var(--white);
+  display: grid;
+  place-items: center;
 }
 
-.image {
-  object-fit: cover;
-  object-position: 40% 40%;
-}
-
-@media (max-width: 860px) {
+@media (max-width: 760px) {
   .band {
-    grid-template-columns: 1fr;
+    min-height: 860px;
+    align-items: flex-end;
   }
-  .media {
-    min-height: 420px;
+  /* Jugador a todo el ancho arriba; el texto queda debajo. */
+  .photo {
+    bottom: auto;
+    left: 0;
+    width: 100%;
+  }
+  .scrim {
+    background: linear-gradient(to top, rgba(6, 24, 56, 0.55) 0%, rgba(6, 24, 56, 0.15) 40%, rgba(6, 24, 56, 0) 60%);
+  }
+  .content {
+    padding-block: 48px;
   }
 }
