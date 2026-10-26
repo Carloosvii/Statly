@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter_Tight } from "next/font/google";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import "./globals.css";
 
 const interTight = Inter_Tight({
@@ -10,7 +12,10 @@ const interTight = Inter_Tight({
 });
 
 export const metadata: Metadata = {
-  title: "Statly — Estadísticas y picks de la Liga Mayor ONEFA",
+  title: {
+    default: "Statly — Estadísticas y picks de la Liga Mayor ONEFA",
+    template: "%s · Statly",
+  },
   description:
     "Estadísticas de cada jugador, resultados y picks entre amigos para la Liga Mayor ONEFA. Capturadas jugada por jugada.",
 };
@@ -22,7 +27,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={interTight.variable}>
-      <body>{children}</body>
+      <body>
+        <SiteHeader />
+        {children}
+        <SiteFooter />
+      </body>
     </html>
   );
 }

@@ -124,22 +124,6 @@
   font-weight: 600;
 }
 
-.ok,
-.warn {
-  font-size: 14px;
-  text-align: center;
-  padding: 10px 12px;
-  border-radius: 12px;
-}
-.ok {
-  background: var(--blue-soft);
-  color: var(--blue-ink);
-}
-.warn {
-  background: var(--warn-bg);
-  color: var(--warn-ink);
-}
-
 .copy {
   display: flex;
   flex-direction: column;
@@ -201,9 +185,4 @@
   font-size: 18px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-}
-
-.boardNote {
-  font-size: 13px;
-  color: var(--blue-muted);
 }

@@ -1,9 +1,10 @@
+import Link from "next/link";
 import styles from "./Logo.module.css";
 
-export function Logo({ size = 26 }: { size?: number }) {
+export function Logo({ size }: { size?: number }) {
   return (
-    <a href="#inicio" className={styles.logo} style={{ fontSize: size }} aria-label="Statly, inicio">
+    <Link href="/" className={styles.logo} style={size ? { fontSize: size } : undefined} aria-label="Statly, inicio">
       statly<span className={styles.dot}>.</span>
-    </a>
+    </Link>
   );
 }

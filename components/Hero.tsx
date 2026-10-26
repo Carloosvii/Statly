@@ -68,7 +68,6 @@ export function Hero() {
 
       <div className={`${ui.container} ${styles.content}`}>
         <div className={styles.copy}>
-          <p className={styles.kicker}>Liga Mayor ONEFA · Temporada 2026</p>
           <h1 className={styles.title}>Estadísticas y picks de los 14 Grandes</h1>
           <p className={styles.lead}>
             Cada jugador, cada partido, jugada por jugada. Sigue a tu equipo y demuestra quién sabe más de la Liga

@@ -71,10 +71,15 @@
 .row {
   background: var(--white);
   border-radius: 18px;
-  padding: 16px 18px;
+  padding: 14px 16px;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.row:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 1px var(--line-strong);
 }
 
 .rank {
@@ -86,55 +91,51 @@
   color: #c7c7cc;
 }
 
-.rowBody {
+.player {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-}
-
-.rowTop {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px;
-}
-
-.player {
+  gap: 2px;
   font-size: 16px;
   font-weight: 600;
+}
+
+.meta {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .yards {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
 
-.track {
-  height: 6px;
-  border-radius: 3px;
-  background: #ededf0;
-}
-
-.bar {
-  height: 100%;
-  border-radius: 3px;
-  background: var(--blue);
-  transition: width 280ms ease;
-}
-
-.foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px;
+.unit {
   font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
   color: var(--muted);
+}
+
+.chevron {
+  color: var(--faint);
+  display: grid;
+  place-items: center;
+}
+
+@media (max-width: 480px) {
+  .chevron {
+    display: none;
+  }
 }
