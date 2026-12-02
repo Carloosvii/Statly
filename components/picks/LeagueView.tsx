@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import type { League } from "@/lib/leagues";
 import { CURRENT_WEEK, SCHEDULE, TOTAL_WEEKS, getWeekGames, winnerOf, type Side } from "@/lib/schedule";
 import { findLeague, joinLeague, saveWeekPicks, usePicksStore, type WeekPicks } from "@/lib/picks-store";
@@ -29,7 +30,13 @@ function myPoints(saved: Record<string, WeekPicks> | undefined) {
   return { points, played };
 }
 
-export function LeagueView({ leagueId }: { leagueId: string }) {
+/** Dirección de la página de una liga. */
+export function leagueHref(id: string) {
+  return `/picks/liga?id=${encodeURIComponent(id)}`;
+}
+
+export function LeagueView() {
+  const leagueId = useSearchParams().get("id") ?? "";
   const store = usePicksStore();
   const [tab, setTab] = useState<"picks" | "tabla">("picks");
   const [week, setWeek] = useState(CURRENT_WEEK);

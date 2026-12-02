@@ -13,6 +13,7 @@ import {
   usePicksStore,
 } from "@/lib/picks-store";
 import { ArrowRight, Lock } from "../Icons";
+import { leagueHref } from "./LeagueView";
 import ui from "../ui.module.css";
 import styles from "./PicksHub.module.css";
 
@@ -26,7 +27,7 @@ export function PicksHub() {
 
   function enter(league: League) {
     joinLeague(league.id);
-    router.push(`/picks/${league.id}`);
+    router.push(leagueHref(league.id));
   }
 
   return (
@@ -59,7 +60,7 @@ export function PicksHub() {
               const count = saved ? Object.keys(saved.picks).length : 0;
               return (
                 <li key={league.id}>
-                  <Link href={`/picks/${league.id}`} className={styles.myCard}>
+                  <Link href={leagueHref(league.id)} className={styles.myCard}>
                     <span className={styles.myName}>{league.name}</span>
                     <span className={styles.myMeta}>
                       {league.visibility === "privada" ? "Privada" : "Pública"} ·{" "}
@@ -80,7 +81,7 @@ export function PicksHub() {
       </section>
 
       <div className={styles.forms}>
-        <CreateLeagueForm onCreated={(league) => router.push(`/picks/${league.id}`)} />
+        <CreateLeagueForm onCreated={(league) => router.push(leagueHref(league.id))} />
         <JoinByCodeForm onFound={enter} />
       </div>
 
@@ -102,7 +103,7 @@ export function PicksHub() {
                   <span>miembros</span>
                 </span>
                 {joined ? (
-                  <Link href={`/picks/${league.id}`} className={ui.pillOutline}>
+                  <Link href={leagueHref(league.id)} className={ui.pillOutline}>
                     Abrir
                   </Link>
                 ) : (

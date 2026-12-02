@@ -15,6 +15,12 @@ npm run dev
 
 Abre http://localhost:3000.
 
+## Despliegue
+
+El sitio se publica en GitHub Pages: https://carloosvii.github.io/Statly/
+
+Cada push a `main` corre `.github/workflows/deploy.yml`, que compila el sitio como estático (`output: "export"`) con la ruta base `/Statly` y lo publica. Como es estático, las ligas de picks se guardan en el navegador de cada persona hasta conectar el backend.
+
 ## Estructura
 
 - `app/` — layout, estilos globales y la página de inicio
